@@ -1,0 +1,5 @@
+Ruta del Lago;Lacustre;25000
+Sabores del Sur;Gastronomico;18000
+Museo Colonial;Cultural;15000
+Volcan Osorno;Aventura;35000
+Ruta de Quesos;Gastronomico;22000
