@@ -1,3 +1,77 @@
+# Llanquihue Tour
+
+## Semana 6 Creando jerarquías de clases con herencia simple
+
+**Estudiante:** Fabian Ignacio Vilca de la Torre
+
+**Asignatura:** Desarrollo Orientado a Objetos I
+
+### Objetivo
+
+Representar los servicios de la agencia mediante una clase base y tres subclases. La herencia permite compartir el nombre y la duración, y agregar información específica para cada servicio.
+
+Esta actividad continúa el proyecto de las semanas anteriores en este mismo repositorio. El punto de entrada de la semana 6 es **`ui.Main`**. La demostración anterior sigue disponible en `app.Main`.
+
+### Clases creadas y organización
+
+```text
+src/
+├── model/
+│   ├── ServicioTuristico.java
+│   ├── RutaGastronomica.java
+│   ├── PaseoLacustre.java
+│   └── ExcursionCultural.java
+├── data/
+│   └── GestorServicios.java
+└── ui/
+    └── Main.java
+```
+
+- **ServicioTuristico:** clase base con `nombre` y `duracionHoras`. Incluye constructor, getters y `toString()`.
+- **RutaGastronomica:** hereda de ServicioTuristico y agrega `numeroDeParadas`.
+- **PaseoLacustre:** hereda de ServicioTuristico y agrega `tipoEmbarcacion`.
+- **ExcursionCultural:** hereda de ServicioTuristico y agrega `lugarHistorico`.
+- **GestorServicios:** su método `crearServiciosDePrueba()` crea dos objetos de cada subclase y los devuelve en un arreglo.
+- **ui.Main:** llama al gestor y muestra los seis objetos en consola mediante `toString()`.
+
+Las tres subclases llaman a `super(nombre, duracionHoras)` en sus constructores. Cada una sobrescribe `toString()` con `@Override` y reutiliza `super.toString()` para incluir los datos heredados. La duración admite fracciones de hora.
+
+Se utiliza un arreglo sencillo de seis elementos, sin colecciones ni comprobaciones con `instanceof`. Los archivos y las clases de las semanas anteriores se conservan. La relación entre Persona y Direccion mantiene el ejemplo de composición del proyecto.
+
+### Ejecutar la semana 6 en el IDE
+
+1. Descargar o clonar este repositorio y abrir la carpeta que contiene `src`.
+2. Configurar el JDK. La ejecución se comprobó con **JDK 23**.
+3. Marcar `src` como carpeta de código fuente si el IDE lo solicita.
+4. Abrir **`src/ui/Main.java`** y ejecutar su método `main()`.
+5. Comprobar que aparecen seis servicios: dos rutas gastronómicas, dos paseos lacustres y dos excursiones culturales, con nombre, duración y su dato específico.
+
+### Ejecutar desde PowerShell
+
+Situarse en la raíz del repositorio, con `java` y `javac` del JDK disponibles:
+
+```powershell
+$fuentes = Get-ChildItem -Path src -Recurse -Filter *.java
+javac -encoding UTF-8 -d out $fuentes.FullName
+java -cp out ui.Main
+```
+
+Para ejecutar la demostración anterior, utilizar `java -cp out app.Main` desde la misma carpeta. La ejecución de la semana 6 no requiere archivos externos.
+
+### Resultado de ejemplo
+
+```text
+RutaGastronomica | Nombre: Sabores de Llanquihue | Duracion: 3.0 horas | Paradas: 4
+PaseoLacustre | Nombre: Atardecer en el lago | Duracion: 1.5 horas | Embarcacion: Lancha
+ExcursionCultural | Nombre: Patrimonio de Frutillar | Duracion: 2.5 horas | Lugar historico: Museo Colonial Aleman
+```
+
+Estos son tres ejemplos de los seis registros que muestra el programa. Los datos son ficticios y se utilizan para probar las clases.
+
+---
+
+## Documentación de las semanas anteriores
+
 
 ![Duoc UC](https://www.duoc.cl/wp-content/uploads/2022/09/logo-0.png)
 
